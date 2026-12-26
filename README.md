@@ -2,6 +2,8 @@
 
 Values that follow one piece of work through its tasks.
 
+Class: atom.
+
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
 ## Install
@@ -20,3 +22,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Context
+
+- `Context` (struct)
+- `Context.Entry` (struct)
+- `Context.Key` (protocol)
