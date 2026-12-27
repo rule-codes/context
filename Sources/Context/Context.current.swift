@@ -22,7 +22,10 @@ extension Context {
                 return .failure(error)
             }
         }
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 
     nonisolated(nonsending)
@@ -40,6 +43,9 @@ extension Context {
                 return .failure(error)
             }
         }
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 }
