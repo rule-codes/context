@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Context", targets: ["Context"])
+        .library(name: "Context", targets: ["Context"]),
+        .library(name: "Context Test Support", targets: ["Context Test Support"]),
     ],
     dependencies: [],
     targets: [
@@ -21,10 +22,18 @@ let package = Package(
             dependencies: [],
             path: "Sources/Context"
         ),
+        .target(
+            name: "Context Test Support",
+            dependencies: [
+                .target(name: "Context")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Context Tests",
             dependencies: [
-                .target(name: "Context")
+                .target(name: "Context"),
+                .target(name: "Context Test Support"),
             ],
             path: "Tests/Context Tests"
         ),
